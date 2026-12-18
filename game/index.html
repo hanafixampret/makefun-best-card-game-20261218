@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card duel of four factions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="embers" width="1280" height="800"></canvas>
+
+  <!-- ======= title screen ======= -->
+  <section id="screen-title" class="screen">
+    <div id="title-fan" aria-hidden="true"></div>
+    <h1 id="game-logo"><span class="logo-ember">EMBERFALL</span><span class="logo-duel">DUEL</span></h1>
+    <p id="title-tag">Four factions. One candlelit table. Chain your colours, guard your hero, out-read the rival.</p>
+    <div id="faction-row"></div>
+    <div id="difficulty-row" role="group" aria-label="Difficulty">
+      <button class="diff-btn" data-diff="story"><b>Story</b><small>gentle rival · 24 life</small></button>
+      <button class="diff-btn chosen" data-diff="knight"><b>Knight</b><small>fair duel · 30 life</small></button>
+      <button class="diff-btn" data-diff="warlord"><b>Warlord</b><small>ruthless · 34 life</small></button>
+    </div>
+    <button id="btn-start">⚔&nbsp; Begin the Duel</button>
+    <button id="btn-how-title" class="ghost-btn">How to play (H)</button>
+    <p id="title-keys">Mouse or keys 1–7 play cards · Space ends turn · M mutes</p>
+  </section>
+
+  <!-- ======= duel table ======= -->
+  <section id="screen-table" class="screen hidden">
+    <div id="table-main">
+      <div id="rival-bar" class="hero-bar"></div>
+      <div id="rival-hand" class="hand-row backs"></div>
+      <div id="rival-board" class="board-row"></div>
+      <div id="midline">
+        <span id="turn-banner">Your turn</span>
+        <span id="resonance-meter" title="Play 2+ cards of one faction in a turn for Resonance bonuses"></span>
+        <span id="round-label"></span>
+      </div>
+      <div id="player-board" class="board-row"></div>
+      <div id="player-bar" class="hero-bar"></div>
+      <div id="player-hand" class="hand-row"></div>
+    </div>
+    <aside id="side-panel">
+      <div id="side-logo">EMBERFALL<span>DUEL</span></div>
+      <button id="btn-end-turn">End Turn ⏎</button>
+      <div id="hint-box">Click a glowing card to play it.</div>
+      <h2>Battle log</h2>
+      <ol id="battle-log"></ol>
+      <div id="side-buttons">
+        <button id="btn-help" class="ghost-btn">Help (H)</button>
+        <button id="btn-mute" class="ghost-btn">Sound: on (M)</button>
+        <button id="btn-concede" class="ghost-btn danger">Concede</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ======= end screens ======= -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-card">
+      <div id="end-emblem"></div>
+      <h1 id="end-title">Victory</h1>
+      <p id="end-flavour"></p>
+      <div id="end-stats"></div>
+      <div id="end-stars"></div>
+      <button id="btn-again">Duel Again</button>
+      <button id="btn-menu" class="ghost-btn">Back to Title</button>
+    </div>
+  </section>
+
+  <!-- ======= help overlay ======= -->
+  <section id="overlay-help" class="hidden">
+    <div id="help-card">
+      <h2>How to play Emberfall Duel</h2>
+      <ul>
+        <li><b>Goal:</b> bring the rival hero from 30 life to 0 before yours falls.</li>
+        <li><b>Ember:</b> your energy refills each turn and grows by 1 (max 8). Card costs sit in the gem at top-left.</li>
+        <li><b>Play:</b> click a card in hand, or press 1–7. Spells and buffs then ask for a target — click it, Esc cancels.</li>
+        <li><b>Attack:</b> click a ready creature (gold ring), then an enemy creature or the rival hero. Both creatures deal their attack to each other.</li>
+        <li><b>Guard</b> creatures must be attacked before anything behind them. <b>Swift</b> attacks at once. <b>Leech</b> heals your hero for the damage dealt. <b>Spark</b> strikes a random enemy when played. <b>Frozen</b> creatures skip their next attack.</li>
+        <li><b>Resonance:</b> the 2nd and later card of the same faction in one turn gains +1/+1 (creatures) or +1 damage/healing (spells). Watch the meter mid-table.</li>
+        <li><b>Factions:</b> <span class="f-ember">▲ Ember</span> burns fast, <span class="f-tide">● Tide</span> draws and freezes, <span class="f-thorn">◆ Thorn</span> grows huge guards, <span class="f-void">✦ Void</span> drains life.</li>
+        <li>Empty deck? Each draw then burns you for growing fatigue damage. Hand limit 7, board limit 5.</li>
+      </ul>
+      <button id="btn-close-help">Back to the table</button>
+    </div>
+  </section>
+
+  <div id="fx-layer"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
